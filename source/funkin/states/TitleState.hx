@@ -63,10 +63,9 @@ class TitleState extends MusicBeatState
 		super.create();
 		FunkinAssets.cache.clearUnusedMemory();
 
-		if(!initialized)
-		{
+		if(!initialized) {
 			ClientPrefs.loadPrefs();
-			Language.reloadPhrases();
+			AlphaCharacter.loadAlphabetData();
 		}
 
 		curWacky = FlxG.random.getObject(getIntroTextShit());

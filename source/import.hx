@@ -33,7 +33,6 @@ import funkin.data.ClientPrefs;
 import backend.BaseStage;
 import funkin.backend.Difficulty;
 import funkin.Mods;
-import backend.Language;
 
 import backend.ui.*; //Psych-UI
 

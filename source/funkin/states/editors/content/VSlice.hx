@@ -401,7 +401,7 @@ class VSlice
 		}
 		else
 		{
-			var diff:String = Difficulty.getString(false);
+			var diff:String = Difficulty.getString();
 			if(diff == null) diff = Difficulty.getDefault();
 			diff = Paths.sanitize(diff);
 			

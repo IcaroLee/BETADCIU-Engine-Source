@@ -79,7 +79,6 @@ import flixel.input.gamepad.FlxGamepadInputID;
 	public var guitarHeroSustains:Bool = true;
 	public var discordRPC:Bool = true;
 	public var loadingScreen:Bool = true;
-	public var language:String = 'en-US';
 	public var comboCam:String = "Game";// cam game by default because i like it.
 	public var ogIconBop:Bool = false;
 	public var oldWindowScaling:Bool = true;

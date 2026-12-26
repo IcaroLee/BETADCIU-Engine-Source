@@ -579,7 +579,7 @@ class FreeplayState extends MusicBeatState
 		intendedScore = Highscore.getScore(songs[curSelected].songName, curDifficulty);
 		intendedRating = Highscore.getRating(songs[curSelected].songName, curDifficulty);
 		
-		lastDifficultyName = Difficulty.getString(curDifficulty, false);
+		lastDifficultyName = Difficulty.getString(curDifficulty);
 		if (lastDifficultyName != diffSprite.difficultyId) 
 			diffSprite.updateSprite(lastDifficultyName, change == -1 ? "left" : "right");
 
@@ -742,7 +742,7 @@ class FreeplayState extends MusicBeatState
 	}
 
 	inline private function _updateSongLastDifficulty()
-		songs[curSelected].lastDifficulty = Difficulty.getString(curDifficulty, false);
+		songs[curSelected].lastDifficulty = Difficulty.getString(curDifficulty);
 
 	public function updateTexts(elapsed:Float = 0.0, ?accepted:Bool = false, ?highscore:String = "", ?song:String = "")
 	{
@@ -943,7 +943,7 @@ class FreeplayState extends MusicBeatState
 		bottomBG.alpha = 0.6;
 		add(bottomBG);
 
-		var leText:String = Language.getPhrase("freeplay_tip", "Press SPACE to listen to the Song / Press CTRL to open the Gameplay Changers Menu / Press RESET to Reset your Score and Accuracy.");
+		var leText:String = "Press SPACE to listen to the Song / Press CTRL to open the Gameplay Changers Menu / Press RESET to Reset your Score and Accuracy.";
 		bottomString = leText;
 		var size:Int = 16;
 		bottomText = new FlxText(bottomBG.x, bottomBG.y + 4, FlxG.width, leText, size);

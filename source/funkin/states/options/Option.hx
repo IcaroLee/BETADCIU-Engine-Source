@@ -41,12 +41,10 @@ class Option
 	public var defaultKeys:Keybind = null; //Only used in keybind type
 	public var keys:Keybind = null; //Only used in keybind type
 
-	public function new(name:String, description:String = '', variable:String, type:OptionType = BOOL, ?options:Array<String> = null, ?translation:String = null)
+	public function new(name:String, description:String = '', variable:String, type:OptionType = BOOL, ?options:Array<String> = null)
 	{
-		_name = name;
-		_translationKey = translation != null ? translation : _name;
-		this.name = Language.getPhrase('setting_$_translationKey', name);
-		this.description = Language.getPhrase('description_$_translationKey', description);
+		this.name = name;
+		this.description = description;
 		this.variable = variable;
 		this.type = type;
 		this.options = options;
@@ -121,9 +119,7 @@ class Option
 		return Reflect.setProperty(ClientPrefs.data, variable, value);
 	}
 
-	var _name:String = null;
 	var _text:String = null;
-	var _translationKey:String = null;
 	private function get_text()
 		return _text;
 
@@ -132,7 +128,7 @@ class Option
 		if(child != null)
 		{
 			_text = newValue;
-			child.text = Language.getPhrase('setting_$_translationKey-${getValue()}', _text);
+			child.text = _text;
 			return _text;
 		}
 		return null;

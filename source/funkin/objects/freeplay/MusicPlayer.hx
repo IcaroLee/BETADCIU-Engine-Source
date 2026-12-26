@@ -86,8 +86,8 @@ class MusicPlayer extends FlxGroup
 			return;
 
 		var songName:String = instance.songs[FreeplayState.curSelected].songName;
-		if (playing && !wasPlaying) songTxt.text = Language.getPhrase('musicplayer_playing', 'PLAYING: {1}', [songName]);
-		else songTxt.text = Language.getPhrase('musicplayer_paused', 'PLAYING: {1} (PAUSED)', [songName]);
+		if (playing && !wasPlaying) songTxt.text = 'Playing: $songName';
+		else songTxt.text = 'Playing: $songName (PAUSED)';
 
 		//if(FlxG.keys.justPressed.K) trace('Time: ${FreeplayState.vocals.time}, Playing: ${FreeplayState.vocals.playing}');
 
@@ -232,7 +232,7 @@ class MusicPlayer extends FlxGroup
 		updatePlaybackTxt();
 
 		if (playingMusic) {
-			instance.bottomText.text = Language.getPhrase('musicplayer_tip', 'Press SPACE to Pause / Press ESCAPE to Exit / Press R to Reset the Song');
+			instance.bottomText.text = 'Press SPACE to Pause / Press ESCAPE to Exit / Press R to Reset the Song';
 			positionSong();
 			
 			progressBar.setRange(0, FlxG.sound.music.length);
