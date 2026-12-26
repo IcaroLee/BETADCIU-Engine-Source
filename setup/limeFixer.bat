@@ -1,10 +1,11 @@
 @echo off
 cd ../
 cd .haxelib/lime/git/
-git submodule update
+git submodule sync --recursive
+git submodule update --init --recursive --force
 cd ../../../
 haxelib run lime rebuild cpp -clean
 
 echo:
-echo Finished rebuilding lime -- Thank NMVTeam for making this script!
+echo Finished rebuilding lime
 pause
