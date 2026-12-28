@@ -1,87 +1,180 @@
 {
-	"animations": [
-		{
-			"loop": false,
-			"offsets": [0, 0],
-			"anim": "idle",
-			"fps": 24,
-			"name": "idle",
-			"indices": []
-		},
-		{
-			"loop": false,
-			"offsets": [-311, -448],
-			"anim": "singUP",
-			"fps": 24,
-			"name": "sakura up pose",
-			"indices": []
-		},
-		{
-			"loop": false,
-			"offsets": [-312, -449],
-			"anim": "singDOWN",
-			"fps": 24,
-			"name": "sakura down pose",
-			"indices": []
-		},
-		{
-			"loop": false,
-			"offsets": [-312, -449],
-			"anim": "singLEFT",
-			"fps": 24,
-			"name": "sakura left pose",
-			"indices": []
-		},
-		{
-			"loop": false,
-			"offsets": [-313, -449],
-			"anim": "singRIGHT",
-			"fps": 24,
-			"name": "sakura right pose",
-			"indices": []
-		},
-		{
-			"offsets": [-315, -445],
-			"indices": [],
-			"fps": 24,
-			"anim": "singRIGHTmiss",
-			"loop": false,
-			"name": "sakura miss right"
-		},
-		{
-			"offsets": [-311, -452],
-			"indices": [],
-			"fps": 24,
-			"anim": "singDOWNmiss",
-			"loop": false,
-			"name": "sakura miss down"
-		},
-		{
-			"offsets": [0, 0],
-			"indices": [],
-			"fps": 24,
-			"anim": "singLEFTmiss",
-			"loop": false,
-			"name": "sakura miss left"
-		},
-		{
-			"offsets": [0, 0],
-			"indices": [],
-			"fps": 24,
-			"anim": "singUPmiss",
-			"loop": false,
-			"name": "sakura miss up"
-		}
-	],
-	"vocals_file": "",
-	"no_antialiasing": false,
-	"image": "characters/sserafim/sakura",
-	"position": [-5, 70],
-	"healthicon": "sakura",
-	"flip_x": true,
-	"healthbar_colors": [178, 2, 92],
-	"camera_position": [-250, 340],
-	"sing_duration": 4,
-	"scale": 1,
-	"_editor_isPlayer": true
+  "version": "1.0.0",
+  "name": "Sakura",
+  "assetPath": "characters/sserafim/sakura",
+  "renderType": "multianimateatlas",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+    "cameraOffsets": [-75, 140],
+    "cameraZoom": 1.5
+  },
+  "flipX": true,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "idle",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "sakura pose left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "sakura pose down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "sakura pose up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "sakura pose right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "sakura left miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "sakura down miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "sakura up miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "sakura right miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-joint",
+      "prefix": "joint pose left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-joint",
+      "prefix": "joint pose down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-joint",
+      "prefix": "joint pose up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-joint",
+      "prefix": "joint pose right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss-joint",
+      "prefix": "joint left miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss-joint",
+      "prefix": "joint down miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss-joint",
+      "prefix": "joint up miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss-joint",
+      "prefix": "joint right miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-bf1",
+      "prefix": "bf left 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-bf1",
+      "prefix": "bf down 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-bf1",
+      "prefix": "bf up 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-bf1",
+      "prefix": "bf right 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-bf2",
+      "prefix": "bf left 2",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-bf2",
+      "prefix": "bf down 2",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-bf2",
+      "prefix": "bf up 2",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-bf2",
+      "prefix": "bf right 2",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss-bf2",
+      "prefix": "style left miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss-bf2",
+      "prefix": "style down miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss-bf2",
+      "prefix": "style up miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss-bf2",
+      "prefix": "style right miss",
+      "offsets": [0, 0]
+    },
+    {
+      "assetPath": "gameplay/characters/bf/bf-dead",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [20, -220]
+    },
+    {
+      "assetPath": "gameplay/characters/bf/bf-dead",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [20, -220]
+    },
+    {
+      "assetPath": "gameplay/characters/bf/bf-dead",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [20, -220]
+    }
+  ]
 }

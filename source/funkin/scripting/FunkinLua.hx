@@ -61,6 +61,7 @@ class FunkinLua {
 	public var camTarget:FlxCamera;
 	public var scriptName:String = '';
 	public var scriptType:String = '';
+	public var createFunction:Bool = true;
 	public var modFolder:String = null;
 	public var closed:Bool = false;
 
@@ -71,7 +72,7 @@ class FunkinLua {
 	public var callbacks:Map<String, Dynamic> = new Map<String, Dynamic>();
 	public static var customFunctions:Map<String, Dynamic> = new Map<String, Dynamic>();
 
-	public function new(scriptName:String, ?scriptType:String = "") {
+	public function new(scriptName:String, ?scriptType:String = "", ?createFunction:Bool = true) {
 		lua = LuaL.newstate();
 		LuaL.openlibs(lua);
 
@@ -82,6 +83,8 @@ class FunkinLua {
 
 		this.scriptName = scriptName.trim();
 		this.scriptType = scriptType.trim();
+
+		this.createFunction = createFunction;
 
 		var game:PlayState = PlayState.instance;
 		if(game != null) game.luaArray.push(this);
@@ -2572,8 +2575,9 @@ class FunkinLua {
 		}
 		trace('Lua script loaded:' + scriptName);
 
-		
-		call('onCreate', []);
+		if (createFunction){
+			call('onCreate', []);
+		}
 
 		if (scriptType != "modpack"){
 			scriptType = ""; // Idk if this breaks anything but it fixes that one bug where anything added after switching stages gets incorrectly placed in stageVariables. EDIT: It broke something
@@ -2912,7 +2916,7 @@ class FunkinLua {
 
 		if (charObj.animOffsets.exists(animationName)) charObj.playAnim(animationName, true, false, animationFrame);
 
-		PlayState.instance.startCharacterScripts(charObj.curCharacter);
+		PlayState.instance.startCharacterScripts(charObj);
 		PlayState.instance.setOnHScript(tag, charObj);
 
 		if (PlayState.seenCutscene) {
@@ -2993,7 +2997,7 @@ class FunkinLua {
 		}
 
 		PlayState.instance.setOnHScript(target, charObj);
-		PlayState.instance.startCharacterScripts(charObj.curCharacter);
+		PlayState.instance.startCharacterScripts(charObj);
 	}
 
 	#if (!flash && MODS_ALLOWED && sys)

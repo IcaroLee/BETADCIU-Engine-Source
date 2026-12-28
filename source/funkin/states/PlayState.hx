@@ -483,9 +483,9 @@ class PlayState extends MusicBeatState
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		// CHARACTER SCRIPTS
-		if(gf != null) startCharacterScripts(gf.curCharacter);
-		startCharacterScripts(dad.curCharacter);
-		startCharacterScripts(boyfriend.curCharacter);
+		if(gf != null) startCharacterScripts(gf);
+		startCharacterScripts(dad);
+		startCharacterScripts(boyfriend);
 		#end
 
 		uiGroup = new FlxSpriteGroup();
@@ -848,19 +848,19 @@ class PlayState extends MusicBeatState
 
 	public function addCharacterToList(newCharacter:String, type:Int) {
 		var preloadChar = new Character(0, 0, newCharacter);
-		startCharacterScripts(preloadChar.curCharacter);
+		startCharacterScripts(preloadChar);
 		stopCharacterScripts(preloadChar.curCharacter);
 		add(preloadChar);
 		remove(preloadChar);
 		preloadChar = null;
 	}
 
-	public function startCharacterScripts(name:String)
+	public function startCharacterScripts(character:Character)
 	{
 		// Lua
 		#if LUA_ALLOWED
 		var doPush:Bool = false;
-		var luaFile:String = 'characters/$name.lua';
+		var luaFile:String = 'characters/' + character.curCharacter + '.lua';
 		#if MODS_ALLOWED
 		var replacePath:String = Paths.modFolders(luaFile);
 		if(FileSystem.exists(replacePath))
@@ -896,7 +896,7 @@ class PlayState extends MusicBeatState
 		// HScript
 		#if HSCRIPT_ALLOWED
 		var doPush:Bool = false;
-		var scriptFile:String = 'characters/' + name + '.hx';
+		var scriptFile:String = 'characters/' + character.curCharacter + '.hx';
 		#if MODS_ALLOWED
 		var replacePath:String = Paths.modFolders(scriptFile);
 		if(FileSystem.exists(replacePath))
@@ -920,6 +920,13 @@ class PlayState extends MusicBeatState
 			if(doPush) initHScript(scriptFile);
 		}
 		#end
+
+		var ignoreFolders:Array<String> = ['stages', 'scripts', 'data', 'custom_events', 'custom_notetypes'];
+
+		setOnLuas("self", character, ignoreFolders);
+		setOnHScript("this", character, ignoreFolders);
+
+		callOnScripts("onCreate", null, false, ignoreFolders);
 	}
 
 	public function stopCharacterScripts(name:String)
@@ -4083,13 +4090,13 @@ class PlayState extends MusicBeatState
 
 	var _sharables:Sharables = new Sharables(); // bcuz we don't have script groups **yet**
 
-	public function initHScript(file:String, ?scriptType:String = "")
+	public function initHScript(file:String, ?scriptType:String = "", ?createFunction:Bool = true):Void
 	{
 		var newScript:HScript = null;
 		try
 		{
 			newScript = new HScript(null, file, scriptType, null, false, _sharables);
-			if (newScript.exists('onCreate')) newScript.call('onCreate');
+			if (createFunction && newScript.exists('onCreate')) newScript.call('onCreate');
 			trace('HScript Loaded: $file');
 			hscriptArray.push(newScript);
 		}

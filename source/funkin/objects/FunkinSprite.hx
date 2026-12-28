@@ -191,6 +191,52 @@ class FunkinSprite extends FlxAnimate
         antialiasing = ClientPrefs.data.antialiasing;
     }
 
+    public function getFramesWithKeyword(keyword:String):Array<animate.internal.Frame>
+    {
+        if (!this.isAnimate)
+        {
+            trace('WARNING: getFramesWithKeyword() only works on texture atlases!');
+            return [];
+        }
+
+        var symbolItems:Array<animate.internal.SymbolItem> = [];
+        var frames:Array<animate.internal.Frame> = [];
+
+        @:privateAccess
+        {
+            for (symbol in this.library.dictionary.keys())
+            {
+                var foundSymbol:Null<animate.internal.SymbolItem> = this.library.getSymbol(symbol);
+                if (foundSymbol == null) continue;
+
+                if (foundSymbol.name != null && foundSymbol.name.contains(keyword))
+                {
+                    symbolItems.push(foundSymbol);
+                }
+            }
+
+            // Use a distinct iterator variable name like 'item' to prevent scope conflicts
+            for (item in symbolItems)
+            {
+                if (item != null && item.timeline != null)
+                {
+                    item.timeline.forEachLayer((layer) ->
+                    {
+                        if (layer != null)
+                        {
+                            layer.forEachFrame((frame) ->
+                            {
+                                if (frame != null) frames.push(frame);
+                            });
+                        }
+                    });
+                }
+            }
+        }
+
+        return frames;
+    }
+
     /**
      * Returns the screen position of this object.
      *
@@ -283,6 +329,11 @@ class FunkinSprite extends FlxAnimate
         useRenderTexture: false
         };
     }
+
+    override function destroy()
+	{
+		super.destroy();
+	}
 
     // Offset Stuff
     public function addOffset(name:String, x:Float = 0, y:Float = 0) 

@@ -37,7 +37,7 @@ class PreloadUtil
 
                 for (anim in dummyChar.animationsArray) dummyChar.playAnim(anim.anim, true);
 
-                PlayState.instance?.startCharacterScripts(char);
+                PlayState.instance?.startCharacterScripts(dummyChar);
                 PlayState.instance?.stopCharacterScripts(char);
 
                 loadedArray.push(char);
