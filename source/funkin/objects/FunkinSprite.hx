@@ -93,6 +93,13 @@ class FunkinSprite extends FlxAnimate
 	 */
 	public final animOffsets:Map<String, Array<Float>> = [];
 
+	/**
+	 * The current sprite offset.
+	 * 
+	 * This offset is transformed by scale, angle and skew (whenever applicable) when drawing the sprite and is applied regardless of the current animation.
+	 */
+	public final spriteOffset:FlxPoint = FlxPoint.get();
+
     /**
 	 * Base scale for sprite / animation offsets.
 	 */

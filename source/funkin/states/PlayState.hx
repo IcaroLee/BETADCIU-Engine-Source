@@ -2298,8 +2298,14 @@ class PlayState extends MusicBeatState
 			modManager.updateTimeline(curDecStep);
 			modManager.update(elapsed);
 
-			updateStrumlineModchart(opponentStrums, 1);
-			updateStrumlineModchart(playerStrums, 0);
+			updateModchart(opponentStrums, 1);
+			updateModchart(playerStrums, 0);
+
+			for (note in notes)
+			{
+				final laneId:Int = note.mustPress ? 0 : 1;
+				updateModchart(note, laneId);
+			}
 		}
 
 		setOnScripts('botPlay', cpuControlled);
@@ -4620,18 +4626,43 @@ class PlayState extends MusicBeatState
 		}
 	}
 
-	inline function updateStrumlineModchart(group:FlxTypedGroup<StrumNote>, laneId:Int):Void
+	inline function updateModchart(group:Dynamic, laneId:Int):Void
 	{
 		if (group == null || group.members == null || modManager == null) return;
 
 		for (i in 0...group.members.length)
 		{
-			var strum:StrumNote = group.members[i];
-			if (strum == null || !strum.exists || !strum.alive) continue;
+			final obj:Dynamic = group.members[i];
+			if (obj == null || !obj.exists || !obj.alive) continue;
 
-			final noteData:Int = strum.noteData >= 0 ? strum.noteData : i;
-			final pos = modManager.getPos(0, 0, 0, curDecBeat, noteData, laneId, strum, _modchartVector);
-			modManager.updateObject(curDecBeat, strum, pos, laneId);
+			if (Std.isOfType(obj, Note))
+			{
+				final note:Note = cast obj;
+				final noteLane:Int = note.mustPress ? 0 : 1;
+				final diff:Float = (note.strumTime - Conductor.songPosition);
+				final visPos:Float = (diff * songSpeed) * note.multSpeed;
+
+				final pos = modManager.getPos(note.strumTime, visPos, diff, curDecBeat, note.noteData, noteLane, note, null, _modchartVector);
+				if (pos == null) continue;
+
+				modManager.updateObject(curDecBeat, note, pos, noteLane);
+
+				if (note.skinConfig != null && note.noteData >= 0)
+				{
+					note.offset.x += note.offsetX;
+					note.offset.y += note.offsetY;
+				}
+			}
+			else if (Std.isOfType(obj, StrumNote))
+			{
+				final strum:StrumNote = cast obj;
+				final noteData:Int = i;
+
+				final pos = modManager.getPos(0, 0, 0, curDecBeat, noteData, laneId, strum, null, _modchartVector);
+				if (pos == null) continue;
+
+				modManager.updateObject(curDecBeat, strum, pos, laneId);
+			}
 		}
 	}
 

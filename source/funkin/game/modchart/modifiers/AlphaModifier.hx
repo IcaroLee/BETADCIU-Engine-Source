@@ -108,13 +108,14 @@ class AlphaModifier extends NoteModifier
 			player)) * (1 - getSubmodValue('alpha${note.noteData}', player)) * (1 - getSubmodValue("noteAlpha", player)) * (1 - getSubmodValue('noteAlpha${note.noteData}', player));
 		var alpha = getVisibility(yPos, player, note);
 		
-		if (getSubmodValue("useStealthGlow", player) != 0)
+		if (getSubmodValue("dontUseStealthGlow", player) == 0)
 		{
-			note.alpha = getAlpha(alpha);
+			note.alphaMod = getAlpha(alpha);
 			// note.rgbGraphics.flash = getGlow(alpha);
 		}
+		else note.alphaMod = alpha;
 		
-		note.alpha *= alphaMod;
+		note.alphaMod *= alphaMod;
 	}
 	
 	override function updateReceptor(beat:Float, receptor:StrumNote, pos:Vector3, player:Int)
@@ -125,20 +126,34 @@ class AlphaModifier extends NoteModifier
 			alpha = alpha * (1 - getSubmodValue("dark", player)) * (1 - getSubmodValue('dark${receptor.noteData}', player));
 		}
 		// @:privateAccess
-		// receptor.rgbGraphics.alpha = alpha;
+		receptor.alpha = alpha;
 	}
 	
+	// I'm gonna update later those later
+
+	/*
 	override function updateNoteSplash(beat:Float, splash:NoteSplash, pos:Vector3, player:Int)
 	{
 		var alpha = (1 - getSubmodValue('alpha', player)) * (1 - getSubmodValue('alpha${splash.noteData}', player));
 		alpha *= (1 - getSubmodValue('noteSplashAlpha', player)) * (1 - getSubmodValue('noteSplash${splash.noteData}Alpha', player));
 		
-		// splash.rgbGraphics.alpha = alpha;
+		splash.alpha = alpha;
 	}
+	
+	
+	override function updateSustainSplash(beat:Float, splash:HoldCover, pos:Vector3, player:Int)
+	{
+		var alpha = (1 - getSubmodValue('alpha', player)) * (1 - getSubmodValue('alpha${splash.noteData}', player));
+		alpha *= (1 - getSubmodValue('sustainSplashAlpha', player)) * (1 - getSubmodValue('sustainSplash${splash.noteData}Alpha', player));
+		
+		splash.alpha = alpha;
+	}
+	*/
 	
 	override function getSubmods()
 	{
 		var subMods:Array<String> = [
+			"sustainSplashAlpha",
 			"noteSplashAlpha",
 			"noteAlpha",
 			"alpha",
@@ -154,6 +169,7 @@ class AlphaModifier extends NoteModifier
 		];
 		for (i in 0...PlayState.instance.keysTotal)
 		{
+			subMods.push('sustainSplashAlpha$i');
 			subMods.push('noteSplashAlpha$i');
 			subMods.push('noteAlpha$i');
 			subMods.push('alpha$i');

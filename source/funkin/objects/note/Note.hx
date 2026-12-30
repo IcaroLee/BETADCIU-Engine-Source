@@ -170,6 +170,8 @@ class Note extends funkin.game.modchart.ModchartNote
 	// nightmareVision Stuff
 	public var garbage:Bool = false; // if this is true, the note will be removed in the next update cycle
 	public var lane:Int = 0;
+	public var alphaMod:Float = 1;
+	public var alphaMod2:Float = 1; // TODO: unhardcode this shit lmao
 
 	private function set_multSpeed(value:Float):Float {
 		resizeByRatio(value / multSpeed);
