@@ -36,6 +36,9 @@ import openfl.filters.ShaderFilter;
 
 import funkin.game.shaders.ErrorHandledShader;
 
+import funkin.game.modchart.*;
+import funkin.backend.math.Vector3;
+
 import funkin.objects.note.Note.EventNote;
 import funkin.objects.note.HoldCover.CoverSprite;
 import funkin.objects.*;
@@ -205,6 +208,10 @@ class PlayState extends MusicBeatState
 	public var notes:FlxTypedGroup<Note>;
 	public var unspawnNotes:Array<Note> = [];
 	public var eventNotes:Array<EventNote> = [];
+
+	public var modManager:ModManager;
+	public var modifiersRegistered:Bool = false;
+	static var _modchartVector:funkin.backend.math.Vector3 = funkin.backend.math.Vector3.get();
 
 	public var camFollow:FlxObject;
 	private static var prevCamFollow:FlxObject;
@@ -534,6 +541,8 @@ class PlayState extends MusicBeatState
 		PreloadUtil.preload();
 
 		noteGroup.add(grpNoteSplashes);
+
+		modManager = new ModManager(this);
 
 		camFollow = new FlxObject();
 		camFollow.setPosition(camPos.x, camPos.y);
@@ -1130,6 +1139,18 @@ class PlayState extends MusicBeatState
 						//if(ClientPrefs.data.middleScroll) opponentStrums.members[i].visible = false;
 					}
 					generatedStaticArrows = true;
+
+					if (modManager != null && !modifiersRegistered)
+					{
+						modManager.receptors = [opponentStrums.members, playerStrums.members];
+						modManager.lanes = 2;
+						modManager.keys = 4;
+
+						modManager.registerEssentialModifiers();
+						modManager.registerDefaultModifiers();
+						modManager.registerScriptedModifiers();
+						modifiersRegistered = true;
+					}
 				}
 
 				startedCountdown = true;
@@ -1465,7 +1486,10 @@ class PlayState extends MusicBeatState
 
 	private var noteTypes:Array<String> = [];
 	private var eventsPushed:Array<String> = [];
-	private var totalColumns: Int = 4;
+	private var totalColumns:Int = 4;
+	
+	public var keysTotal:Int = 4;
+	
 
 	var chartSections:Array<SwagSection>;
 	var currentSection:Int = 0;
@@ -2071,6 +2095,15 @@ class PlayState extends MusicBeatState
 		callOnScripts('onUpdate', [elapsed]);
 		
 		super.update(elapsed);
+
+		if (modifiersRegistered && modManager != null)
+		{
+			modManager.updateTimeline(curDecStep);
+			modManager.update(elapsed);
+
+			updateStrumlineModchart(opponentStrums, 1);
+			updateStrumlineModchart(playerStrums, 0);
+		}
 
 		if (!startingSong) {
 			setOnScripts('songPos',Conductor.songPosition);
@@ -3824,6 +3857,9 @@ class PlayState extends MusicBeatState
 		NoteRGBShader.globalRgbShaders = [];
 		NoteSkinConfig.clear();
 
+		modifiersRegistered = false;
+		modManager = FlxDestroyUtil.destroy(modManager);
+
 		backend.NoteTypesConfig.clearNoteTypesData();
 
 		NoteSplash.configs.clear();
@@ -4581,6 +4617,21 @@ class PlayState extends MusicBeatState
 			hardCodedStage?.createPost();
 			callLuaFile('stages/' + curStage + '.lua', 'onCreatePost');
 			callHScriptFile('stages/' + curStage + '.hx', 'onCreatePost');
+		}
+	}
+
+	inline function updateStrumlineModchart(group:FlxTypedGroup<StrumNote>, laneId:Int):Void
+	{
+		if (group == null || group.members == null) return;
+
+		for (i in 0...group.members.length)
+		{
+			var strum:StrumNote = group.members[i];
+			if (strum == null || !strum.exists || !strum.alive) continue;
+
+			final noteData:Int = strum.noteDataP >= 0 ? strum.noteDataP : i;
+			final pos = modManager.getPos(0, 0, 0, curDecBeat, noteData, laneId, strum, _modchartVector);
+			modManager.updateObject(curDecBeat, strum, pos, laneId);
 		}
 	}
 

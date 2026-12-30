@@ -49,6 +49,8 @@ import funkin.objects.BGSprite;
 import animate.FlxAnimate;
 import animate.FlxAnimateFrames;
 
+import funkin.backend.Logger;
+
 //Flixel
 import flixel.sound.FlxSound;
 import flixel.FlxG;

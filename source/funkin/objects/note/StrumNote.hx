@@ -18,6 +18,7 @@ class StrumNote extends FunkinSprite
 	public var rgbShader:RGBShaderReference;
 	public var resetAnim:Float = 0;
 	private var noteData:Int = 0;
+	public var noteDataP:Int = 0;
 	public var direction:Float = 90;
 	public var downScroll:Bool = false;
 	public var daStyle = "style";
@@ -62,6 +63,7 @@ class StrumNote extends FunkinSprite
 		defaultRGB();
 		this.player = player;
 		this.noteData = leData;
+		this.noteDataP = this.noteData;
 		this.ID = noteData;
 		super(x, y);
 

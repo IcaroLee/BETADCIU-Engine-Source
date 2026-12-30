@@ -168,6 +168,10 @@ class Note extends FunkinSprite
 	public var sustainHeightScale:Float = 1; // I still don't get why Weekend notes only scaled up the hold pieces
 	public var createdFrom:Dynamic;
 
+	// nightmareVision Stuff
+	public var garbage:Bool = false; // if this is true, the note will be removed in the next update cycle
+	public var lane:Int = 0;
+
 	private function set_multSpeed(value:Float):Float {
 		resizeByRatio(value / multSpeed);
 		multSpeed = value;

@@ -28,7 +28,6 @@ typedef NoteSkinConfigData =
 	@:optional var sustainAnimations:LaneAnimations;
 
 	@:optional var noteSplashAnimations:LaneAnimations;
-	@:optional var sustainSplashAnimations:LaneAnimations;
 
 	@:optional var singAnimations:Array<String>;
 
