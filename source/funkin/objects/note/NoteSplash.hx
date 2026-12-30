@@ -5,13 +5,12 @@ import funkin.game.shaders.RGBPalette;
 import funkin.objects.note.utils.NoteSkinConfig;
 import funkin.objects.note.utils.NoteColoring;
 
-class NoteSplash extends FunkinSprite
+class NoteSplash extends funkin.game.modchart.ModchartNote
 {
 	public var rgbShader:PixelNoteShaderRef;
 	public var texture:String;
 	public var config(default, set):SkinAnimConfig;
 	public var babyArrow:StrumNote;
-	public var noteData:Int = 0;
 
 	public var copyX:Bool = true;
 	public var copyY:Bool = true;

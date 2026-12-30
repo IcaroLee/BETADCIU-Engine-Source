@@ -13,12 +13,10 @@ import funkin.objects.note.utils.NoteSkinConfig.NoteSkinConfigData;
 
 using StringTools;
 
-class StrumNote extends FunkinSprite
+class StrumNote extends funkin.game.modchart.ModchartNote
 {
 	public var rgbShader:RGBShaderReference;
 	public var resetAnim:Float = 0;
-	private var noteData:Int = 0;
-	public var noteDataP:Int = 0;
 	public var direction:Float = 90;
 	public var downScroll:Bool = false;
 	public var daStyle = "style";
@@ -63,7 +61,6 @@ class StrumNote extends FunkinSprite
 		defaultRGB();
 		this.player = player;
 		this.noteData = leData;
-		this.noteDataP = this.noteData;
 		this.ID = noteData;
 		super(x, y);
 
@@ -100,6 +97,9 @@ class StrumNote extends FunkinSprite
 		isLegacyNoteSkin = false;
 		useRGBShader = true;
 		animOffsets.clear();
+
+		baseScale.copyFrom(scale);
+		updateHitbox();
 		
 		var lastAnim:String = null;
 		if(animation.curAnim != null) lastAnim = animation.curAnim.name;
@@ -301,6 +301,9 @@ class StrumNote extends FunkinSprite
 			antialiasing = ClientPrefs.data.antialiasing;
 			// setGraphicSize(Std.int(width * 0.7));
 			scale.set(0.7, 0.7);
+			
+			baseScale.copyFrom(scale);
+			updateHitbox();
 		}
 	}
 }

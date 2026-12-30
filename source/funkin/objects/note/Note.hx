@@ -42,7 +42,7 @@ typedef NoteSplashData = {
  * 
  * If you want to make a custom note type, you should search for: "function set_noteType"
 **/
-class Note extends FunkinSprite
+class Note extends funkin.game.modchart.ModchartNote
 {
 	//This is needed for the hardcoded note types to appear on the Chart Editor,
 	//It's also used for backwards compatibility with 0.1 - 0.3.2 charts.
@@ -58,7 +58,6 @@ class Note extends FunkinSprite
 	public var extraData:Map<String, Dynamic> = new Map<String, Dynamic>();
 
 	public var strumTime:Float = 0;
-	public var noteData:Int = 0;
 
 	public var mustPress:Bool = false;
 	public var canBeHit:Bool = false;

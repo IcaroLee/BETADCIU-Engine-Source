@@ -1,18 +1,16 @@
 package funkin.objects.note;
 
 import openfl.Assets;
-import flixel.FlxSprite;
 import funkin.objects.note.Note;
 // import funkin.objects.note.utils.NoteColoring; // imported on import.hx
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 import flixel.util.FlxTimer;
 import funkin.game.shaders.RGBPalette;
 import funkin.game.shaders.RGBPalette.RGBShaderReference;
-import funkin.objects.FunkinSprite;
 import funkin.objects.note.utils.NoteSkinConfig;
 import funkin.objects.note.utils.NoteColoring;
 
-class CoverSprite extends FunkinSprite
+class CoverSprite extends funkin.game.modchart.ModchartNote
 {
 	public var spawned:Bool = false;
 

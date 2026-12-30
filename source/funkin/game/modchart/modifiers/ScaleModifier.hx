@@ -19,7 +19,7 @@ class ScaleModifier extends NoteModifier
 		
 		if (sprite is Note) {
 			final note:Note = cast sprite;
-			isSus = (note.isSustainNote && note.animation?.curAnim.name != "end");
+			isSus = (note.isSustainNote && !note.animation.curAnim.name.endsWith('end'));
 		}
 		
 		final squish = lerp(1, 2, getSubmodValue("squish", player) + getSubmodValue('squish${data}', player));
@@ -27,7 +27,7 @@ class ScaleModifier extends NoteModifier
 		
 		if (isSus)
 		{
-			scale.y = sprite.scale.y;
+			scale.y = sprite.baseScale.y;
 		}
 		else
 		{
@@ -51,19 +51,19 @@ class ScaleModifier extends NoteModifier
 		return scale;
 	}
 	
-	function getObjectScale(obj:Dynamic, prefix:String, player:Int):FlxPoint
+	function getObjectScale(obj:ModchartNote, prefix:String, player:Int):FlxPoint
 	{
 		if (getSubmodValue('${prefix}ScaleX', player) > 0 || getSubmodValue('${prefix}ScaleY', player) > 0)
 		{
 			var scaleX = getSubmodValue('${prefix}ScaleX', player);
 			var scaleY = getSubmodValue('${prefix}ScaleY', player);
-			if (scaleX == 0) scaleX = obj.scale.x;
-			if (scaleY == 0) scaleY = obj.scale.y;
+			if (scaleX == 0) scaleX = obj.baseScale.x;
+			if (scaleY == 0) scaleY = obj.baseScale.y;
 			
 			return getScale(prefix, obj, FlxPoint.weak(scaleX, scaleY), obj.noteData, player);
 		}
 		
-		return getScale(prefix, obj, FlxPoint.weak(obj.scale.x, obj.scale.y), obj.noteData, player);
+		return getScale(prefix, obj, FlxPoint.weak(obj.baseScale.x, obj.baseScale.y), obj.noteData, player);
 	}
 	
 	override function shouldExecute(player:Int, val:Float) return true;
@@ -83,6 +83,11 @@ class ScaleModifier extends NoteModifier
 		splash.scale.copyFrom(getObjectScale(splash, 'noteSplash', player));
 	}
 	
+	override function updateSustainSplash(beat:Float, splash:HoldCover, pos:Vector3, player:Int)
+	{
+		// splash.scale.copyFrom(getObjectScale(splash, 'sustainSplash', player));
+	}
+	
 	override function getSubmods()
 	{
 		var subMods:Array<String> = [
@@ -95,7 +100,9 @@ class ScaleModifier extends NoteModifier
 			"noteScaleX",
 			"noteScaleY",
 			"noteSplashScaleX",
-			"noteSplashScaleY"
+			"noteSplashScaleY",
+			"sustainSplashScaleX",
+			"sustainSplashScaleY"
 		];
 		
 		var receptors = modMgr.receptors[0];
@@ -112,6 +119,8 @@ class ScaleModifier extends NoteModifier
 			subMods.push('note${i}ScaleY');
 			subMods.push('noteSplash${i}ScaleX');
 			subMods.push('noteSplash${i}ScaleY');
+			subMods.push('sustainSplash${i}ScaleX');
+			subMods.push('sustainSplash${i}ScaleY');
 		}
 		return subMods;
 	}

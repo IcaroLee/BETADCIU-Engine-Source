@@ -94,6 +94,11 @@ class FunkinSprite extends FlxAnimate
 	public final animOffsets:Map<String, Array<Float>> = [];
 
     /**
+	 * Base scale for sprite / animation offsets.
+	 */
+	public final baseScale:FlxPoint = FlxPoint.get(1, 1);
+
+    /**
 	 * Loads frames onto the sprite
 	 * 
 	 * It can load multiple sparrow, packer, and texture atlases simultaneously.

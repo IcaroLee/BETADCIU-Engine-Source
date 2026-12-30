@@ -92,7 +92,7 @@ class Modifier implements IFlxDestroyable
 	// beat is the curBeat, but with decimals
 	// pos is the current position of the note/receptor
 	// player is 0 for bf, 1 for dad
-	// data is the column/direction/notedata
+	// data is the column/direction/noteData
 	// note/receptor is self-explanatory
 	
 	public function updateReceptor(beat:Float, receptor:StrumNote, pos:Vector3, player:Int) {}

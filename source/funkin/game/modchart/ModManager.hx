@@ -267,12 +267,16 @@ class ModManager implements IFlxDestroyable
 			{
 				var mod:Modifier = notemodRegister.get(name);
 				if (mod == null || !obj.active) continue;
-				
+
 				if (obj is Note) mod.updateNote(beat, cast obj, pos, player);
 				else if (obj is StrumNote) mod.updateReceptor(beat, cast obj, pos, player);
 				else if (obj is NoteSplash) mod.updateNoteSplash(beat, cast obj, pos, player);
-				else if (obj is NoteSplash) mod.updateNoteSplash(beat, cast obj, pos, player);
 			}
+		}
+
+		if (note != null && note.isSustainNote)
+		{
+			note.origin.y = note.offset.y = 0;
 		}
 		
 		obj.centerOrigin();

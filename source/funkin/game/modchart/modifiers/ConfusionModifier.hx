@@ -15,8 +15,8 @@ class ConfusionModifier extends NoteModifier
 	}
 	
 	override function updateReceptor(beat:Float, receptor:StrumNote, pos:Vector3,
-			player:Int) receptor.angle = (getValue(player) + getSubmodValue('confusion${receptor.noteDataP}', player) + getSubmodValue("receptorAngle", player)
-			+ getSubmodValue('receptor${receptor.noteDataP}Angle', player));
+			player:Int) receptor.angle = (getValue(player) + getSubmodValue('confusion${receptor.noteData}', player) + getSubmodValue("receptorAngle", player)
+			+ getSubmodValue('receptor${receptor.noteData}Angle', player));
 			
 	override function getSubmods()
 	{

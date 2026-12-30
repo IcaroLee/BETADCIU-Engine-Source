@@ -119,10 +119,10 @@ class AlphaModifier extends NoteModifier
 	
 	override function updateReceptor(beat:Float, receptor:StrumNote, pos:Vector3, player:Int)
 	{
-		var alpha = (1 - getSubmodValue("alpha", player)) * (1 - getSubmodValue('alpha${receptor.noteDataP}', player));
-		if (getSubmodValue("dark", player) != 0 || getSubmodValue('dark${receptor.noteDataP}', player) != 0)
+		var alpha = (1 - getSubmodValue("alpha", player)) * (1 - getSubmodValue('alpha${receptor.noteData}', player));
+		if (getSubmodValue("dark", player) != 0 || getSubmodValue('dark${receptor.noteData}', player) != 0)
 		{
-			alpha = alpha * (1 - getSubmodValue("dark", player)) * (1 - getSubmodValue('dark${receptor.noteDataP}', player));
+			alpha = alpha * (1 - getSubmodValue("dark", player)) * (1 - getSubmodValue('dark${receptor.noteData}', player));
 		}
 		// @:privateAccess
 		// receptor.rgbGraphics.alpha = alpha;

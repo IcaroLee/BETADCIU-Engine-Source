@@ -1139,18 +1139,18 @@ class PlayState extends MusicBeatState
 						//if(ClientPrefs.data.middleScroll) opponentStrums.members[i].visible = false;
 					}
 					generatedStaticArrows = true;
+				}
 
-					if (modManager != null && !modifiersRegistered)
-					{
-						modManager.receptors = [opponentStrums.members, playerStrums.members];
-						modManager.lanes = 2;
-						modManager.keys = 4;
+				if (modManager != null && !modifiersRegistered)
+				{
+					modManager.receptors = [opponentStrums.members, playerStrums.members];
+					modManager.lanes = 2;
+					modManager.keys = 4;
 
-						modManager.registerEssentialModifiers();
-						modManager.registerDefaultModifiers();
-						modManager.registerScriptedModifiers();
-						modifiersRegistered = true;
-					}
+					modManager.registerEssentialModifiers();
+					modManager.registerDefaultModifiers();
+					modManager.registerScriptedModifiers();
+					modifiersRegistered = true;
 				}
 
 				startedCountdown = true;
@@ -2096,15 +2096,6 @@ class PlayState extends MusicBeatState
 		
 		super.update(elapsed);
 
-		if (modifiersRegistered && modManager != null)
-		{
-			modManager.updateTimeline(curDecStep);
-			modManager.update(elapsed);
-
-			updateStrumlineModchart(opponentStrums, 1);
-			updateStrumlineModchart(playerStrums, 0);
-		}
-
 		if (!startingSong) {
 			setOnScripts('songPos',Conductor.songPosition);
 		}
@@ -2300,6 +2291,15 @@ class PlayState extends MusicBeatState
 		if (strumLineNotes != null && !startingSong && strumLineNotes.length > 0){
 			playerHoldCovers.updateHold(elapsed, enabledHolds);
 			opponentHoldCovers.updateHold(elapsed, enabledHolds);	
+		}
+
+		if (modifiersRegistered && modManager != null && strumLineNotes != null)
+		{
+			modManager.updateTimeline(curDecStep);
+			modManager.update(elapsed);
+
+			updateStrumlineModchart(opponentStrums, 1);
+			updateStrumlineModchart(playerStrums, 0);
 		}
 
 		setOnScripts('botPlay', cpuControlled);
@@ -4622,14 +4622,14 @@ class PlayState extends MusicBeatState
 
 	inline function updateStrumlineModchart(group:FlxTypedGroup<StrumNote>, laneId:Int):Void
 	{
-		if (group == null || group.members == null) return;
+		if (group == null || group.members == null || modManager == null) return;
 
 		for (i in 0...group.members.length)
 		{
 			var strum:StrumNote = group.members[i];
 			if (strum == null || !strum.exists || !strum.alive) continue;
 
-			final noteData:Int = strum.noteDataP >= 0 ? strum.noteDataP : i;
+			final noteData:Int = strum.noteData >= 0 ? strum.noteData : i;
 			final pos = modManager.getPos(0, 0, 0, curDecBeat, noteData, laneId, strum, _modchartVector);
 			modManager.updateObject(curDecBeat, strum, pos, laneId);
 		}
